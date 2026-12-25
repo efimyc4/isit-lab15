@@ -1,0 +1,21 @@
+POST /api/attendance/2/ai/summary
+HTTP 200
+x-ai-cache: MISS
+x-ai-model: mock-1
+{
+  "attendance_id": 2,
+  "summary": "Базы данных. Статус: опоздал. Группа ИТД-31, дата 2026-09-07. Комментарий: Опоздание на 5 минут.",
+  "cached": false,
+  "model": "mock-1"
+}
+
+POST /api/attendance/2/ai/summary
+HTTP 200
+x-ai-cache: HIT
+x-ai-model: mock-1
+{
+  "attendance_id": 2,
+  "summary": "Базы данных. Статус: опоздал. Группа ИТД-31, дата 2026-09-07. Комментарий: Опоздание на 5 минут.",
+  "cached": true,
+  "model": "mock-1"
+}
