@@ -1,0 +1,34 @@
+POST /api/ai/describe
+X-AI-Limit: 2
+{"title":"Алгебра"}
+HTTP 200
+x-ai-cache: MISS
+x-ai-model: mock-1
+{
+  "title": "Алгебра",
+  "description": "На занятии «Алгебра» разберём основные понятия и решим задачи по теме.",
+  "cached": false,
+  "model": "mock-1"
+}
+
+POST /api/ai/describe
+X-AI-Limit: 2
+{"title":"Геометрия"}
+HTTP 200
+x-ai-cache: MISS
+x-ai-model: mock-1
+{
+  "title": "Геометрия",
+  "description": "На занятии «Геометрия» разберём основные понятия и решим задачи по теме.",
+  "cached": false,
+  "model": "mock-1"
+}
+
+POST /api/ai/describe
+X-AI-Limit: 2
+{"title":"Математика"}
+HTTP 429
+retry-after: 36
+{
+  "error": "Слишком много запросов к AI: не больше 2 в минуту"
+}

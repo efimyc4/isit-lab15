@@ -1,0 +1,26 @@
+POST /api/ai/describe
+{"title":"Практика по SQL"}
+HTTP 200
+x-ai-cache: MISS
+x-ai-model: mock-1
+{
+  "title": "Практика по SQL",
+  "description": "На занятии «Практика по SQL» разберём основные понятия и решим задачи по теме.",
+  "cached": false,
+  "model": "mock-1"
+}
+
+POST /api/attendance/2/ai/classify
+HTTP 200
+x-ai-cache: MISS
+x-ai-model: mock-1
+{
+  "attendance_id": 2,
+  "priority": "medium",
+  "tags": [
+    "опоздал"
+  ],
+  "reason": "Приоритет зависит от статуса посещения",
+  "cached": false,
+  "model": "mock-1"
+}
